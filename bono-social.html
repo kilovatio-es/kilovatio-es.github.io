@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora del bono social de la luz: ¿tengo derecho y cuánto ahorro? · Kilovatio</title>
+<meta name="description" content="Comprueba en un minuto si tienes derecho al bono social eléctrico, qué descuento te corresponde (42,5 % o 57,5 % en 2026) y cuánto ahorrarías al año. Requisitos, límites de renta y cómo pedirlo, explicado paso a paso.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculadora del bono social de la luz: ¿tengo derecho y cuánto ahorro?">
+<meta property="og:description" content="En un minuto: si tienes derecho, qué descuento te toca y cuánto ahorras al año. Gratis y sin registro.">
+<meta property="og:locale" content="es_ES">
+<link rel="canonical" href="https://kilovatio-es.github.io/bono-social.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23e39f12'/%3E%3Cpath d='M13 4 7 13h5l-1 7 6-9h-5l1-7Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--sun)"/><path d="M13 4 7 13h5l-1 7 6-9h-5l1-7Z" fill="var(--surface)"/></svg>Kilovatio</a>
+    <span class="tagline">Tu energía, clara y en números</span>
+  </div>
+  <nav class="main" aria-label="Secciones"><div class="wrap">
+    <a href="index.html">Precio de la luz</a>
+    <a href="mi-kilovatio.html" class="mi">Mi Kilovatio</a>
+    <a href="comparador-tarifas.html" aria-current="page">Tu factura</a>
+    <a href="consumo-electrodomesticos.html">Tu casa</a>
+    <a href="gasolineras.html">Movilidad</a>
+  </div></nav>
+  <nav class="sub" aria-label="En esta sección"><div class="wrap">
+    <a href="comparador-tarifas.html">Comparador de tarifas</a>
+    <a href="mejores-tarifas-luz.html">Mejores tarifas del mes</a>
+    <a href="bono-social.html" aria-current="page">Bono social</a>
+    <a href="tarifa-pvpc-o-fija.html">PVPC o precio fijo</a>
+    <a href="potencia-contratada.html">Potencia contratada</a>
+    <a href="guia-factura-luz.html">Guía de la factura</a>
+  </div></nav>
+</header>
+<main class="wrap bono">
+  <div class="intro">
+    <p class="crumbs"><a href="index.html">Inicio</a> › <a href="comparador-tarifas.html">Tu factura</a> › Bono social</p>
+    <p class="eyebrow">Calculadora del bono social de la luz</p>
+    <h1>¿Tengo derecho al bono social? ¿Cuánto ahorraría?</h1>
+    <p>El bono social es un descuento en la factura de la luz para hogares con pocos ingresos o en situaciones especiales. Responde a cuatro preguntas y te decimos si puedes pedirlo, qué descuento te corresponde y cuánto ahorrarías al año. No guardamos nada: todo se calcula en tu navegador.</p>
+    <div class="bono-now" id="bono-now"></div>
+  </div>
+
+  <div class="calc wide">
+    <form class="panel" id="f" novalidate>
+      <h2 class="step"><span>1</span>¿Quién vive en casa?</h2>
+      <p class="muted small">Cuenta a todas las personas empadronadas en la vivienda que forman la unidad familiar.</p>
+      <div class="two">
+        <div class="field"><span class="lbl">Adultos</span><div class="stepper" data-for="adultos"><button type="button" data-d="-1" aria-label="Uno menos">−</button><output id="adultos-o">1</output><button type="button" data-d="1" aria-label="Uno más">+</button></div><input type="hidden" id="adultos" value="1"></div>
+        <div class="field"><span class="lbl">Menores de 18 años</span><div class="stepper" data-for="menores"><button type="button" data-d="-1" aria-label="Uno menos">−</button><output id="menores-o">0</output><button type="button" data-d="1" aria-label="Uno más">+</button></div><input type="hidden" id="menores" value="0"></div>
+      </div>
+
+      <h2 class="step"><span>2</span>¿Se da alguna de estas situaciones?</h2>
+      <p class="muted small">Marca todas las que se cumplan. Algunas dan derecho directamente y otras suben el límite de ingresos.</p>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" id="fnum"><span><b>Familia numerosa</b><small>Con el título en vigor</small></span></label>
+        <label class="opt"><input type="checkbox" id="pens"><span><b>Pensión mínima</b><small>Todos los que tienen ingresos cobran la pensión mínima de jubilación o incapacidad permanente, y no tenéis otros ingresos de más de 500 € al año</small></span></label>
+        <label class="opt"><input type="checkbox" id="imv"><span><b>Ingreso Mínimo Vital</b><small>Alguien de la casa lo cobra</small></span></label>
+      </div>
+      <details class="adv" id="esp-d"><summary>Discapacidad, dependencia, violencia de género, terrorismo o familia monoparental</summary><div class="inner">
+        <p class="muted small">Si se da al menos una, el límite de ingresos sube (como si sumaras una persona más).</p>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" class="esp"><span><b>Discapacidad del 33 % o más</b><small>De alguien de la unidad familiar</small></span></label>
+          <label class="opt"><input type="checkbox" class="esp"><span><b>Dependencia de grado II o III</b></span></label>
+          <label class="opt"><input type="checkbox" class="esp"><span><b>Víctima de violencia de género</b></span></label>
+          <label class="opt"><input type="checkbox" class="esp"><span><b>Víctima de terrorismo</b></span></label>
+          <label class="opt"><input type="checkbox" class="esp" id="mono"><span><b>Familia monoparental</b><small>Un solo adulto con al menos un menor a su cargo</small></span></label>
+        </div>
+      </div></details>
+
+      <h2 class="step"><span>3</span>¿Cuánto ganáis al año entre todos?</h2>
+      <div class="field"><label for="renta">Ingresos de toda la unidad familiar en un año</label><div class="input"><input id="renta" type="number" inputmode="decimal" min="0" step="500" placeholder="Por ejemplo, 14000"><span>€/año</span></div>
+        <small>Usa lo que declarasteis a Hacienda el año pasado: la suma de la «base imponible general» y la «del ahorro» de la declaración de la renta. Si no la hacéis, los ingresos brutos (antes de retenciones).</small></div>
+
+      <h2 class="step"><span>4</span>Tu contrato de luz <span class="opt-t">(para calcular el ahorro)</span></h2>
+      <div class="two">
+        <div class="field"><label for="pot">Potencia contratada</label><div class="input"><input id="pot" type="number" inputmode="decimal" min="0.5" max="20" step="0.05" value="3.45"><span>kW</span></div><small>Sale en la factura. Debe ser de 10 kW o menos.</small></div>
+        <div class="field"><label for="kwh">Consumo al año</label><div class="input"><input id="kwh" type="number" inputmode="numeric" min="0" step="100" placeholder="—"><span>kWh</span></div><small>Si no lo sabes, déjalo vacío y usamos uno típico para tu hogar.</small></div>
+      </div>
+    </form>
+
+    <div class="panel result bono-res" aria-live="polite" id="res"></div>
+  </div>
+
+  <article class="explain">
+    <h2>El bono social, explicado fácil</h2>
+    <div class="bono-cards">
+      <div class="bcard"><b>1. Qué es</b><p>Un descuento en la factura de la luz que paga el sistema eléctrico. Se aplica sobre la potencia y sobre la energía que gastas, hasta un límite de kWh al año.</p></div>
+      <div class="bcard"><b>2. Quién lo tiene</b><p>Hogares con ingresos bajos, familias numerosas, pensionistas con pensión mínima y quien cobra el Ingreso Mínimo Vital.</p></div>
+      <div class="bcard"><b>3. Qué condición pone</b><p>Tener la tarifa regulada (PVPC) con una comercializadora de referencia, 10 kW de potencia o menos, y que sea tu vivienda habitual.</p></div>
+      <div class="bcard"><b>4. Cuánto descuenta</b><p><span class="bs-v">42,5 %</span> si eres consumidor vulnerable y <span class="bs-s">57,5 %</span> si eres vulnerable severo. Si además te atienden los servicios sociales, puedes no pagar nada.</p></div>
+    </div>
+
+    <h3>Límites de ingresos (al año, para toda la unidad familiar)</h3>
+    <p>Se miden en IPREM, un indicador público que en 2026 vale <span class="iprem">8.400</span> € al año (en 14 pagas). Para ser <strong>vulnerable</strong>, los ingresos tienen que ser como mucho:</p>
+    <div class="tablewrap"><table class="lim" id="lim-t"></table></div>
+    <p>Para ser <strong>vulnerable severo</strong>, la mitad de esas cantidades. Las familias numerosas son vulnerables por el título y severas si ingresan hasta 2 veces el IPREM; los pensionistas con pensión mínima, severos hasta 1 vez el IPREM.</p>
+
+    <h3>Hasta cuántos kWh al año se aplica el descuento</h3>
+    <div class="tablewrap"><table id="kwh-t"><thead><tr><th>Hogar</th><th class="num">kWh al año con descuento</th></tr></thead><tbody></tbody></table></div>
+    <p>Lo que consumas por encima se paga al precio normal del PVPC. Por eso conviene, además, aprovechar las <a href="index.html">horas más baratas</a>.</p>
+
+    <h3>Cómo pedirlo, paso a paso</h3>
+    <ol>
+      <li><strong>Elige una comercializadora de referencia.</strong> Son las únicas que ofrecen el PVPC: Curenergía, Energía XXI, Comercializadora Regulada, Baser COR, Régsiti, y en Ceuta y Melilla, Energía Ceuta XXI y Teramelcor. Puedes quedarte con la de tu zona o elegir cualquiera; cambiar es gratis y no te cortan la luz.</li>
+      <li><strong>Rellena la solicitud</strong> en su web, por teléfono, por correo o en sus oficinas. La firman todos los mayores de 14 años de la casa.</li>
+      <li><strong>Adjunta los papeles:</strong> DNI o NIE de todos, certificado de empadronamiento, libro de familia (si sois más de uno) y, si es tu caso, el título de familia numerosa o los certificados de discapacidad, dependencia, etc. Los ingresos los comprueban ellos con Hacienda: no tienes que llevar la declaración.</li>
+      <li><strong>Espera la respuesta:</strong> tienen 10 días hábiles. El descuento empieza en la factura del periodo en que entregaste todo.</li>
+      <li><strong>Dura 2 años</strong> y se renueva solo si sigues cumpliendo (te avisan antes). Si cambia tu situación, debes comunicarlo en un mes.</li>
+    </ol>
+    <p>Con el bono social eléctrico recibes además, una vez al año, el <strong>bono social térmico</strong>: una ayuda para calefacción, agua caliente o cocina que paga tu comunidad autónoma sin que tengas que pedirla.</p>
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Puedo tener el bono social con una tarifa del mercado libre?</summary><p>No. Solo con el PVPC y con una comercializadora de referencia. Si ahora tienes otra tarifa, al pedir el bono te cambian al PVPC. Mira en el <a href="comparador-tarifas.html">comparador</a> cuánto pagarías con el PVPC frente a tu tarifa.</p></details>
+      <details><summary>¿Me pueden cortar la luz si no pago?</summary><p>Con el bono social, la comercializadora tiene que avisarte con más tiempo antes de un corte, y a los consumidores en riesgo de exclusión social atendidos por los servicios sociales no se les puede cortar.</p></details>
+      <details><summary>¿Se descuenta también el IVA?</summary><p>El descuento se aplica sobre la potencia y la energía; los impuestos se calculan después sobre la cantidad ya rebajada, así que también pagas menos impuestos. El alquiler del contador no tiene descuento.</p></details>
+      <details><summary>¿Qué ingresos cuentan?</summary><p>Los de todos los miembros de la unidad familiar (tú, tu pareja y los hijos que viven contigo), tal como constan en Hacienda. La comercializadora los comprueba con la Agencia Tributaria.</p></details>
+    </div>
+    <p class="note" id="fuente"></p>
+  </article>
+</main>
+<footer class="site"><div class="wrap cols">
+  <div>
+    <h4>Kilovatio</h4>
+    <p>Precios de la energía y herramientas gratuitas para entender y reducir lo que gastas en casa. Los precios de la luz y de los carburantes se actualizan solos cada día con datos oficiales.</p>
+    <p style="margin-top:.6rem">Los resultados son estimaciones orientativas y no sustituyen el presupuesto de un profesional ni el asesoramiento fiscal.</p>
+  </div>
+  <div><h4>Precio de la luz</h4><ul>
+    <li><a href="index.html">Precio de la luz hoy</a></li><li><a href="precio-luz-manana.html">Precio de la luz mañana</a></li><li><a href="precio-luz-meses.html">Precio de la luz por meses</a></li>
+    <li><a href="mi-kilovatio.html">Mi Kilovatio</a></li>
+  </ul></div>
+  <div><h4>Tu factura</h4><ul>
+    <li><a href="comparador-tarifas.html">Comparador de tarifas</a></li><li><a href="mejores-tarifas-luz.html">Mejores tarifas del mes</a></li><li><a href="bono-social.html">Bono social</a></li><li><a href="tarifa-pvpc-o-fija.html">PVPC o precio fijo</a></li><li><a href="potencia-contratada.html">Potencia contratada</a></li>
+    <li><a href="guia-factura-luz.html">Guía de la factura</a></li>
+  </ul></div>
+  <div><h4>Tu casa</h4><ul>
+    <li><a href="consumo-electrodomesticos.html">Electrodomésticos</a></li><li><a href="calefaccion.html">Calefacción</a></li>
+    <li><a href="placas-solares.html">Placas solares y batería</a></li>
+  </ul></div>
+  <div><h4>Movilidad</h4><ul>
+    <li><a href="gasolineras.html">Gasolineras más baratas</a></li><li><a href="mapa.html">Mapa de gasolineras y recarga</a></li><li><a href="coche-electrico.html">Coche eléctrico</a></li>
+  </ul></div>
+</div></footer>
+<script src="bono.js"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@ CATS = [
      [("index.html", "Hoy"), ("precio-luz-manana.html", "Mañana"), ("precio-luz-meses.html", "Por meses")]),
     ("mi", "Mi Kilovatio", "mi-kilovatio.html", []),
     ("factura", "Tu factura", "comparador-tarifas.html",
-     [("comparador-tarifas.html", "Comparador de tarifas"), ("mejores-tarifas-luz.html", "Mejores tarifas del mes"), ("tarifa-pvpc-o-fija.html", "PVPC o precio fijo"), ("potencia-contratada.html", "Potencia contratada"),
+     [("comparador-tarifas.html", "Comparador de tarifas"), ("mejores-tarifas-luz.html", "Mejores tarifas del mes"), ("bono-social.html", "Bono social"), ("tarifa-pvpc-o-fija.html", "PVPC o precio fijo"), ("potencia-contratada.html", "Potencia contratada"),
       ("guia-factura-luz.html", "Guía de la factura")]),
     ("casa", "Tu casa", "consumo-electrodomesticos.html",
      [("consumo-electrodomesticos.html", "Electrodomésticos"), ("calefaccion.html", "Calefacción"),
@@ -62,7 +62,7 @@ FOOTER = """<footer class="site"><div class="wrap cols">
     <li><a href="mi-kilovatio.html">Mi Kilovatio</a></li>
   </ul></div>
   <div><h4>Tu factura</h4><ul>
-    <li><a href="comparador-tarifas.html">Comparador de tarifas</a></li><li><a href="mejores-tarifas-luz.html">Mejores tarifas del mes</a></li><li><a href="tarifa-pvpc-o-fija.html">PVPC o precio fijo</a></li><li><a href="potencia-contratada.html">Potencia contratada</a></li>
+    <li><a href="comparador-tarifas.html">Comparador de tarifas</a></li><li><a href="mejores-tarifas-luz.html">Mejores tarifas del mes</a></li><li><a href="bono-social.html">Bono social</a></li><li><a href="tarifa-pvpc-o-fija.html">PVPC o precio fijo</a></li><li><a href="potencia-contratada.html">Potencia contratada</a></li>
     <li><a href="guia-factura-luz.html">Guía de la factura</a></li>
   </ul></div>
   <div><h4>Tu casa</h4><ul>
