@@ -2,21 +2,21 @@
    Layout: columna de 1120px; cabecera con navegación en segunda fila desplazable;
    cada calculadora = formulario (izquierda) + resultado fijo (derecha), y debajo el artículo explicativo. */
 :root{
-  --paper:#f5f4ef; --surface:#ffffff; --ink:#15202b; --muted:#5b6571; --line:#dbd9d1;
-  --sun:#e39f12; --sun-ink:#7a5200; --grid:#1f4e79; --good:#2c7a4b; --mid:#b9781b; --bad:#b4442f;
-  --sun-soft:#fbf1dc; --grid-soft:#e7eef6; --good-soft:#e5f2ea; --bad-soft:#f7e4df;
-  --f-display:"Archivo","Segoe UI",system-ui,sans-serif;
-  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --paper:#f2f4f1; --surface:#ffffff; --ink:#17202b; --muted:#56616e; --line:#d7dcd6;
+  --sun:#f0a818; --sun-ink:#7d5200; --grid:#1f3fae; --good:#23865a; --mid:#b98a0b; --bad:#c2412d;
+  --sun-soft:#fdf3dc; --grid-soft:#e7ecfa; --good-soft:#e3f2ea; --bad-soft:#f9e5e0;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#10151b; --surface:#17202a; --ink:#e8ecef; --muted:#9aa5b1; --line:#283442;
-  --sun:#f2b33d; --sun-ink:#f6c86a; --grid:#82b4e6; --good:#6cc28f; --mid:#e2a94e; --bad:#e8907c;
-  --sun-soft:#2b2516; --grid-soft:#182a3c; --good-soft:#15291e; --bad-soft:#33201c; color-scheme:dark}}
+  --paper:#0f151c; --surface:#161e28; --ink:#e6eaee; --muted:#9aa6b3; --line:#283442;
+  --sun:#f5b942; --sun-ink:#f6c86a; --grid:#93a9ff; --good:#62c08e; --mid:#e0b04a; --bad:#ee8a76;
+  --sun-soft:#2b2416; --grid-soft:#1a2440; --good-soft:#14291e; --bad-soft:#33201c; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#10151b; --surface:#17202a; --ink:#e8ecef; --muted:#9aa5b1; --line:#283442;
-  --sun:#f2b33d; --sun-ink:#f6c86a; --grid:#82b4e6; --good:#6cc28f; --mid:#e2a94e; --bad:#e8907c;
-  --sun-soft:#2b2516; --grid-soft:#182a3c; --good-soft:#15291e; --bad-soft:#33201c; color-scheme:dark}
+  --paper:#0f151c; --surface:#161e28; --ink:#e6eaee; --muted:#9aa6b3; --line:#283442;
+  --sun:#f5b942; --sun-ink:#f6c86a; --grid:#93a9ff; --good:#62c08e; --mid:#e0b04a; --bad:#ee8a76;
+  --sun-soft:#2b2416; --grid-soft:#1a2440; --good-soft:#14291e; --bad-soft:#33201c; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;margin:0}
@@ -668,3 +668,81 @@ details.apps-all[open] summary{margin-bottom:.8rem}
 .mk-rx{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
 
 
+
+
+/* ===== Pulido visual: tipografía, cabecera, botones, superficies ===== */
+body{font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--sun);color:#17202b}
+h1,h2,h3{letter-spacing:-.025em;font-variation-settings:"opsz" 48}
+h1{font-size:clamp(2.1rem,5vw,3.25rem);line-height:1.04;font-weight:800}
+h2{font-weight:700}
+.num,.mono{font-family:var(--f-body);font-variant-numeric:tabular-nums lining-nums}
+a{color:var(--grid);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--grid);outline-offset:2px}
+.eyebrow{font:600 .92rem/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--grid)}
+.intro{padding-block:2.6rem 1.8rem;gap:.9rem}
+.intro p{font-size:1.1rem;line-height:1.6;max-width:64ch}
+
+/* Cabecera: blanca, con la franja de los tres periodos de la luz (valle, llano y punta, en la proporción de un hogar típico) */
+header.site{border-bottom:0}
+header.site::after{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--good) 0 46%,var(--mid) 46% 71%,var(--bad) 71% 100%)}
+.logo{font:800 1.3rem var(--f-display);letter-spacing:-.035em}
+.tagline{font-size:.86rem}
+nav.main{border-top:1px solid var(--line)}
+nav.main a{font-size:.92rem;font-weight:600;border-radius:0;padding:.55rem .75rem .5rem;color:var(--muted)}
+nav.main a:hover{background:transparent;color:var(--ink)}
+nav.main a[aria-current="page"]{background:transparent;color:var(--ink);box-shadow:inset 0 -3px 0 var(--grid)}
+nav.main a.mi{color:var(--sun-ink)}
+nav.sub{background:var(--surface);border-top:1px solid var(--line)}
+nav.sub a{font-size:.86rem;border-radius:0;padding:.45rem .7rem}
+nav.sub a[aria-current="page"]{color:var(--grid);font-weight:700;box-shadow:inset 0 -2px 0 var(--grid)}
+
+/* Superficies: bordes finos, sin sombras genéricas; radios según jerarquía */
+.panel{border-radius:18px;padding:1.5rem}
+.card{border-radius:16px;padding:1.35rem}
+.card:hover{border-color:var(--ink)}
+.card svg{color:var(--grid)}
+.card .go{color:var(--grid)}
+.callout{border-radius:12px}
+.ans{border-radius:14px;border-left-width:4px}
+.ans small{text-transform:none;letter-spacing:0;font-size:.86rem}
+.ans b{font-family:var(--f-display);font-weight:700;letter-spacing:-.02em}
+.ans b.num{font-family:var(--f-display);font-weight:700}
+.ans span.num{font-family:var(--f-body);font-weight:700}
+.lead{font-size:1.06rem}
+
+/* Botones y controles */
+.btn{border-radius:10px;font:700 .9rem var(--f-body);padding:.55rem 1rem;border-color:var(--line)}
+.btn:hover{border-color:var(--grid);color:var(--grid)}
+.btn.primary{background:var(--grid);border-color:var(--grid);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.btn.primary:hover{background:color-mix(in srgb,var(--grid) 86%,#000);color:#fff}
+.btn.ghost:hover{color:var(--ink)}
+.input{border-radius:10px;background:var(--surface);border-color:color-mix(in srgb,var(--line) 70%,var(--muted))}
+.input:focus-within{border-color:var(--grid);box-shadow:0 0 0 3px var(--grid-soft)}
+.input input,.input select{font-family:var(--f-body);font-weight:600}
+.chips button{background:var(--surface);font-weight:600}
+.chips button[aria-pressed="true"]{background:var(--grid);border-color:var(--grid);color:#fff}
+.seg{background:var(--paper)}
+.seg button[aria-pressed="true"],.seg a[aria-current="page"]{color:var(--grid)}
+.badge{font:700 .8rem var(--f-body);letter-spacing:0}
+.choice{border-radius:18px}
+.choice .tag{font:700 .74rem var(--f-body);text-transform:none;letter-spacing:0}
+.choice svg{color:var(--grid)}
+.modes .choice[aria-pressed="true"]{border-color:var(--grid);box-shadow:0 0 0 2px var(--grid) inset;background:var(--grid-soft)}
+
+/* Tablas */
+table{font-size:.93rem}
+th{font-weight:700;color:var(--muted);background:var(--paper);font-size:.84rem}
+.tablewrap{border-radius:14px}
+
+/* Pie oscuro */
+footer.site{background:#17202b;color:#c3ccd6;border-top:0;margin-top:2.5rem;padding-block:2.6rem}
+footer.site h4{color:#fff;font-family:var(--f-display);font-size:.95rem}
+footer.site a{color:#dfe5ec;text-decoration-color:rgba(223,229,236,.35)}
+footer.site a:hover{color:#fff}
+@media (prefers-color-scheme:dark){footer.site{background:#0a0f14}}
+
+/* Ajustes de piezas con letra de máquina */
+.rank .b,.gw .g24,.dc-now,.pd-t,.gd,.stack-l b{font-family:var(--f-body);letter-spacing:0;text-transform:none}
+.sema li .h,.sema li .p{font-family:var(--f-body)}
