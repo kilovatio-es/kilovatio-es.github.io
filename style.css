@@ -667,37 +667,4 @@ details.apps-all[open] summary{margin-bottom:.8rem}
 @media (max-width:480px){.pb-row{grid-template-columns:minmax(0,1fr) auto}.pb-row .pb{grid-column:1/-1;grid-row:2}.per-row{grid-template-columns:minmax(0,1fr)}}
 .mk-rx{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
 
-/* Un día de luz en España (scroll) */
-.dia{position:relative;height:420vh;margin:1.2rem calc(50% - 50vw) 1.6rem;width:100vw}
-.dia-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.dia-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.dia-card{position:absolute;right:max(24px,calc(50vw - 560px));top:50%;transform:translateY(-50%);width:min(360px,calc(100vw - 32px));background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;display:grid;gap:.55rem;box-shadow:0 10px 40px rgba(0,0,0,.18)}
-.dc-top{display:flex;align-items:center;justify-content:space-between}
-.dc-clock{font:700 2.6rem/1 var(--f-mono);letter-spacing:-.02em}
-.dc-now{font:600 .72rem var(--f-mono);text-transform:uppercase;background:var(--bad);color:#fff;padding:.2rem .55rem;border-radius:999px}
-.dc-sub{font-size:.8rem;color:var(--muted)}
-.dc-price{display:flex;align-items:baseline;gap:.6rem;padding:.5rem .7rem;border-radius:10px;background:var(--paper)}
-.dc-price b{font:700 1.5rem var(--f-mono)}
-.dc-price span{font-weight:700;font-size:.85rem}
-.dc-price.good{background:var(--good-soft)}.dc-price.good span,.dc-price.good b{color:var(--good)}
-.dc-price.mid{background:var(--sun-soft)}.dc-price.mid span{color:var(--sun-ink)}
-.dc-price.bad{background:var(--bad-soft)}.dc-price.bad span,.dc-price.bad b{color:var(--bad)}
-.dc-bars{list-style:none;margin:0;padding:0;display:flex;align-items:flex-end;gap:2px;height:46px}
-.dc-bars li{flex:1;border-radius:2px 2px 0 0;background:var(--mid);opacity:.45;transition:opacity .2s}
-.dc-bars li.good{background:var(--good)}.dc-bars li.bad{background:var(--bad)}
-.dc-bars li.on{opacity:1;outline:2px solid var(--ink)}
-.dc-row{font-size:.88rem}
-.dc-mom{list-style:none;margin:.2rem 0 0;padding:.5rem 0 0;border-top:1px solid var(--line);display:grid;gap:.2rem;font-size:.84rem;color:var(--muted)}
-.dc-mom li{display:flex;gap:.6rem;transition:color .2s}
-.dc-mom li span{font-size:.78rem;min-width:3rem}
-.dc-mom li.done{color:var(--ink)}
-.dc-mom li.on{color:var(--ink);font-weight:700}
-.dia-hint{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);background:rgba(0,0,0,.45);color:#fff;font-size:.85rem;padding:.4rem .9rem;border-radius:999px;transition:opacity .3s;pointer-events:none}
-@media (max-width:820px){
-  .dia{height:380vh}
-  .dia-card{top:auto;bottom:12px;transform:none;left:16px;right:16px;width:auto;padding:.8rem .9rem;gap:.4rem}
-  .dc-clock{font-size:1.9rem}.dc-price b{font-size:1.2rem}.dc-bars{height:32px}
-  .dc-mom{display:none}
-  .dia-hint{top:1rem;bottom:auto}
-}
-@media (max-width:820px){.dc-sub{display:none}.dc-row{font-size:.82rem}}
+

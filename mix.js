@@ -28,8 +28,6 @@
     }).join("") + "</g></svg>";
   }
   function render(list, live) {
-    window.KVmix = { list: list, live: live };   // para «Un día de luz» (dia.js)
-    try { document.dispatchEvent(new CustomEvent("kvmix")); } catch (e) { }
     var v = list[list.length - 1], S = share(v), t = v.ts.slice(11, 16);
     var pct = function (x) { return Math.round(x * 100) + " %"; };
     var parts = S.parts.slice().sort(function (a, b) { return b.mw - a.mw; });
