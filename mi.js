@@ -35,6 +35,9 @@
   function drop(k) { try { localStorage.removeItem(k); } catch (e) { } }
   var S = load("kv-mi") || null;          // { p: perfil, a: { id: { on, v } } }
   var R = load("kv-real") || null;        // { name, days: { d: [24] }, exp: { d: [24] } }
+  if (!S && R && R.days) {                 // archivo subido desde la radiografía: casa por defecto para enseñar el panel
+    S = { p: { personas: 2, tarifa: "pvpc", pot: 0, calef: "gas", hora: "n", extras: R.exp ? ["placas"] : [] }, a: {} }; save("kv-mi", S);
+  }
   var D = null, ST = null;                // datos de precios y estadísticas
 
   /* ---------- Precios ---------- */

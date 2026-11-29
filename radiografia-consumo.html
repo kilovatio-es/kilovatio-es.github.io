@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radiografía de tu consumo de luz: analiza tu archivo de Datadis · Kilovatio</title>
+<meta name="description" content="Sube tu archivo de consumo de Datadis y descubre cuándo gastas, tu consumo fantasma, días raros, si te sobra potencia y cuánto ahorrarías cambiando hábitos. Gratis, sin registro y sin que tus datos salgan de tu navegador.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radiografía de tu consumo de luz">
+<meta property="og:description" content="Tu casa por dentro, hora a hora: consumo fantasma, picos, potencia y ahorro. Con tu archivo de Datadis.">
+<meta property="og:locale" content="es_ES">
+<link rel="canonical" href="https://kilovatio-es.github.io/radiografia-consumo.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23e39f12'/%3E%3Cpath d='M13 4 7 13h5l-1 7 6-9h-5l1-7Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="common.js"></script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap top">
+    <a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--sun)"/><path d="M13 4 7 13h5l-1 7 6-9h-5l1-7Z" fill="var(--surface)"/></svg>Kilovatio</a>
+    <span class="tagline">Tu energía, clara y en números</span>
+  </div>
+  <nav class="main" aria-label="Secciones"><div class="wrap">
+    <a href="index.html">Precio de la luz</a>
+    <a href="mi-kilovatio.html" class="mi" aria-current="page">Mi Kilovatio</a>
+    <a href="comparador-tarifas.html">Tu factura</a>
+    <a href="consumo-electrodomesticos.html">Tu casa</a>
+    <a href="gasolineras.html">Movilidad</a>
+  </div></nav>
+  <nav class="sub" aria-label="En esta sección"><div class="wrap">
+    <a href="mi-kilovatio.html">Mi casa</a>
+    <a href="radiografia-consumo.html" aria-current="page">Radiografía de tu consumo</a>
+  </div></nav>
+</header>
+<main class="wrap rx">
+  <div class="intro">
+    <p class="crumbs"><a href="index.html">Inicio</a> › <a href="mi-kilovatio.html">Mi Kilovatio</a> › Radiografía de tu consumo</p>
+    <p class="eyebrow">Mi Kilovatio · Radiografía</p>
+    <h1>Radiografía de tu consumo de luz</h1>
+    <p>Con el archivo de tu contador (el que te da Datadis) vemos tu casa por dentro: a qué horas gastas, cuánto se va en aparatos que nunca se apagan, qué días pasó algo raro, si te sobra potencia y cuánto ahorrarías con pequeños cambios. Tus datos no salen de tu navegador.</p>
+  </div>
+
+  <section id="rx-up" class="panel rx-up" hidden>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".csv,.txt,text/csv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v4h16v-4"/></svg>
+      <b>Sube tu archivo de consumo (CSV)</b>
+      <span>o arrástralo aquí. Mejor si es de los últimos 12 meses.</span>
+    </label>
+    <p class="status" id="file-st" aria-live="polite"></p>
+    <div class="rx-how">
+      <h2>Cómo conseguir tu archivo en 2 minutos</h2>
+      <ol>
+        <li>Entra en <a href="https://datadis.es" rel="noopener" target="_blank">datadis.es</a>, la plataforma oficial y gratuita de las distribuidoras, y regístrate con tu DNI.</li>
+        <li>En «Consumos», elige tu punto de suministro y el periodo de los últimos 12 meses.</li>
+        <li>Pulsa «Descargar» y elige CSV. Súbelo aquí tal cual: también valen los archivos de i-DE, e-distribución, UFD y la mayoría de comercializadoras.</li>
+      </ol>
+    </div>
+  </section>
+
+  <div id="rx" hidden>
+    <div class="rx-file"><span id="rx-name"></span><span class="rx-acts"><label class="btn ghost" for="file2">Cambiar archivo</label><input type="file" id="file2" accept=".csv,.txt,text/csv" hidden><button type="button" class="btn ghost" id="rx-del">Borrar mis datos</button></span></div>
+    <nav class="rx-nav" aria-label="Secciones de la radiografía">
+      <a href="#s-res">Resumen</a><a href="#s-mapa">Mapa del año</a><a href="#s-dia">Tu día</a><a href="#s-cuando">Cuándo consumes</a><a href="#s-fant">Consumo fantasma</a><a href="#s-meses">Meses</a><a href="#s-raro">Días raros</a><a href="#s-pot">Potencia</a>
+    </nav>
+
+    <section id="s-res" class="rx-sec">
+      <div class="kpis gk" id="kpis"></div>
+      <h2>Lo más importante de tu casa</h2>
+      <div class="rx-ins" id="ins"></div>
+    </section>
+
+    <section id="s-mapa" class="rx-sec panel">
+      <div class="rx-h"><h2>Tu año, hora a hora</h2><p class="rx-take" id="mapa-t"></p></div>
+      <div class="heat-wrap"><canvas id="heat" aria-label="Mapa de calor del consumo de todo el año"></canvas><div class="heat-tip" id="heat-tip" hidden></div></div>
+      <div class="heat-leg"><span>Menos</span><i></i><i></i><i></i><i></i><i></i><span>Más consumo</span></div>
+      <p class="note">Cada columna es un día y cada fila, una hora (arriba, medianoche). Pasa el dedo o el ratón por encima para ver cada hora. Las franjas horizontales oscuras son tus costumbres; las manchas sueltas, días especiales.</p>
+    </section>
+
+    <section id="s-dia" class="rx-sec panel">
+      <div class="rx-h"><h2>Tu día tipo</h2><p class="rx-take" id="dia-t"></p></div>
+      <svg class="chart" id="dia" role="img" aria-label="Consumo medio por hora, laborables y fines de semana"></svg>
+      <div class="legend"><span><i style="background:var(--grid)"></i>Laborables</span><span><i style="background:var(--sun)"></i>Fines de semana</span><span><i style="background:var(--bad-soft)"></i>Horas punta (lo más caro)</span></div>
+    </section>
+
+    <section id="s-cuando" class="rx-sec panel">
+      <div class="rx-h"><h2>¿Cuándo consumes: punta, llano o valle?</h2><p class="rx-take" id="cuando-t"></p></div>
+      <div class="per-cmp" id="per"></div>
+      <p class="note">Punta: laborables de 10 a 14 y de 18 a 22 h (lo más caro). Llano: laborables de 8 a 10, de 14 a 18 y de 22 a 24 h. Valle: noches, fines de semana y festivos (lo más barato).</p>
+    </section>
+
+    <section id="s-fant" class="rx-sec panel">
+      <div class="rx-h"><h2>Tu consumo fantasma</h2><p class="rx-take" id="fant-t"></p></div>
+      <div class="fant" id="fant"></div>
+    </section>
+
+    <section id="s-meses" class="rx-sec panel">
+      <div class="rx-h"><h2>Mes a mes</h2><p class="rx-take" id="meses-t"></p></div>
+      <svg class="chart" id="meses" role="img" aria-label="Consumo medio diario de cada mes"></svg>
+    </section>
+
+    <section id="s-raro" class="rx-sec panel">
+      <div class="rx-h"><h2>Días y horas fuera de lo normal</h2><p class="rx-take" id="raro-t"></p></div>
+      <div class="two-col rx-raro"><div><h3>Días que gastaste mucho más de lo normal</h3><ol class="rx-list" id="raros"></ol></div><div><h3>Las horas de más consumo</h3><ol class="rx-list" id="picos"></ol></div></div>
+    </section>
+
+    <section id="s-pot" class="rx-sec panel">
+      <div class="rx-h"><h2>¿Te sobra potencia?</h2><p class="rx-take" id="pot-t"></p></div>
+      <div class="field rx-kw"><label for="kw">Tu potencia contratada</label><div class="input"><input id="kw" type="number" inputmode="decimal" min="0.5" max="15" step="0.05" value="4.6"><span>kW</span></div><small>Sale en tu factura como «potencia contratada» (P1).</small></div>
+      <div id="pot"></div>
+    </section>
+
+    <section class="cta panel rx-cta">
+      <div><h2>¿Y ahora qué?</h2><p class="muted">Con este mismo archivo puedes ver qué tarifa te sale más barata con tu consumo real, hora a hora.</p></div>
+      <a class="btn primary big" href="comparador-tarifas.html">Comparar tarifas con mi consumo</a>
+    </section>
+    <p class="note">Análisis orientativo hecho en tu navegador con los datos horarios de tu contador y los precios reales del PVPC (con impuestos) de cada hora; para los días anteriores a nuestro histórico de precios usamos la media de esa hora. Tu archivo se guarda solo en este dispositivo y lo comparte Mi Kilovatio.</p>
+  </div>
+</main>
+<footer class="site"><div class="wrap cols">
+  <div>
+    <h4>Kilovatio</h4>
+    <p>Precios de la energía y herramientas gratuitas para entender y reducir lo que gastas en casa. Los precios de la luz y de los carburantes se actualizan solos cada día con datos oficiales.</p>
+    <p style="margin-top:.6rem">Los resultados son estimaciones orientativas y no sustituyen el presupuesto de un profesional ni el asesoramiento fiscal.</p>
+  </div>
+  <div><h4>Precio de la luz</h4><ul>
+    <li><a href="index.html">Precio de la luz hoy</a></li><li><a href="precio-luz-manana.html">Precio de la luz mañana</a></li><li><a href="precio-luz-meses.html">Precio de la luz por meses</a></li>
+    <li><a href="mi-kilovatio.html">Mi Kilovatio</a></li><li><a href="radiografia-consumo.html">Radiografía de tu consumo</a></li>
+  </ul></div>
+  <div><h4>Tu factura</h4><ul>
+    <li><a href="comparador-tarifas.html">Comparador de tarifas</a></li><li><a href="mejores-tarifas-luz.html">Mejores tarifas del mes</a></li><li><a href="bono-social.html">Bono social</a></li><li><a href="tarifa-pvpc-o-fija.html">PVPC o precio fijo</a></li><li><a href="potencia-contratada.html">Potencia contratada</a></li>
+    <li><a href="guia-factura-luz.html">Guía de la factura</a></li>
+  </ul></div>
+  <div><h4>Tu casa</h4><ul>
+    <li><a href="consumo-electrodomesticos.html">Electrodomésticos</a></li><li><a href="calefaccion.html">Calefacción</a></li>
+    <li><a href="placas-solares.html">Placas solares y batería</a></li>
+  </ul></div>
+  <div><h4>Movilidad</h4><ul>
+    <li><a href="gasolineras.html">Gasolineras más baratas</a></li><li><a href="mapa.html">Mapa de gasolineras y recarga</a></li><li><a href="coche-electrico.html">Coche eléctrico</a></li>
+  </ul></div>
+</div></footer>
+<script src="consumo.js"></script>
+<script src="radiografia.js"></script>
+</body>
+</html>

@@ -6,7 +6,8 @@ CATS = [
     # clave, etiqueta, enlace principal, subpáginas
     ("luz", "Precio de la luz", "index.html",
      [("index.html", "Hoy"), ("precio-luz-manana.html", "Mañana"), ("precio-luz-meses.html", "Por meses")]),
-    ("mi", "Mi Kilovatio", "mi-kilovatio.html", []),
+    ("mi", "Mi Kilovatio", "mi-kilovatio.html",
+     [("mi-kilovatio.html", "Mi casa"), ("radiografia-consumo.html", "Radiografía de tu consumo")]),
     ("factura", "Tu factura", "comparador-tarifas.html",
      [("comparador-tarifas.html", "Comparador de tarifas"), ("mejores-tarifas-luz.html", "Mejores tarifas del mes"), ("bono-social.html", "Bono social"), ("tarifa-pvpc-o-fija.html", "PVPC o precio fijo"), ("potencia-contratada.html", "Potencia contratada"),
       ("guia-factura-luz.html", "Guía de la factura")]),
@@ -59,7 +60,7 @@ FOOTER = """<footer class="site"><div class="wrap cols">
   </div>
   <div><h4>Precio de la luz</h4><ul>
     <li><a href="index.html">Precio de la luz hoy</a></li><li><a href="precio-luz-manana.html">Precio de la luz mañana</a></li><li><a href="precio-luz-meses.html">Precio de la luz por meses</a></li>
-    <li><a href="mi-kilovatio.html">Mi Kilovatio</a></li>
+    <li><a href="mi-kilovatio.html">Mi Kilovatio</a></li><li><a href="radiografia-consumo.html">Radiografía de tu consumo</a></li>
   </ul></div>
   <div><h4>Tu factura</h4><ul>
     <li><a href="comparador-tarifas.html">Comparador de tarifas</a></li><li><a href="mejores-tarifas-luz.html">Mejores tarifas del mes</a></li><li><a href="bono-social.html">Bono social</a></li><li><a href="tarifa-pvpc-o-fija.html">PVPC o precio fijo</a></li><li><a href="potencia-contratada.html">Potencia contratada</a></li>

@@ -41,7 +41,7 @@ APARATOS = [
     ("Coche eléctrico", 3, 22.0, "22 kWh a 7,4 kW"),
     ("Radiador eléctrico", 2, 4.0, "2 kW durante 2 horas"),
 ]
-FIXED_PAGES = ["", "comparador-tarifas.html", "bono-social.html", "mi-kilovatio.html", "mapa.html", "placas-solares.html", "tarifa-pvpc-o-fija.html", "potencia-contratada.html",
+FIXED_PAGES = ["", "comparador-tarifas.html", "bono-social.html", "mi-kilovatio.html", "radiografia-consumo.html", "mapa.html", "placas-solares.html", "tarifa-pvpc-o-fija.html", "potencia-contratada.html",
                "calefaccion.html", "coche-electrico.html", "consumo-electrodomesticos.html", "guia-factura-luz.html"]
 
 e = html.escape
