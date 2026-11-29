@@ -181,6 +181,8 @@ def render_block(data, k, kind, today_k):
     if verdict:
         lead += f" Es un {verdict[1].lower()}: {verdict[2]}."
     out.append(f'<p class="lead">{lead}</p>')
+    if kind == "hoy":   # «Un día de luz en España»: escena que avanza con el scroll (dia.js)
+        out.append('<div id="dia-luz"></div>')
 
     # ---- Semáforo de 24 horas ----
     out.append('<section class="panel sema-wrap" aria-labelledby="h-sema">')

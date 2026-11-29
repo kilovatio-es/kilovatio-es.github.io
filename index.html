@@ -32,7 +32,7 @@
     <a href="gasolineras.html">Movilidad</a>
   </div></nav>
   <nav class="sub" aria-label="En esta sección"><div class="wrap">
-    <a href="index.html" aria-current="page">Hoy</a>
+    <a href="index.html">Hoy</a>
     <a href="precio-luz-manana.html">Mañana</a>
     <a href="precio-luz-meses.html">Por meses</a>
   </div></nav>
@@ -53,6 +53,7 @@
 <div class="ans now" id="nowcard" hidden><small>Ahora</small><b class="num" id="now-p">—</b><span id="now-t"></span></div>
 </div>
 <p class="lead">El precio medio de la luz hoy (domingo 29 de noviembre de 2026) es de <strong>0,272 €/kWh</strong>, casi igual que el sábado y un 82 % más que hace un año (0,150 €/kWh). La hora más barata es de <strong>14:00–15:00</strong> (0,229 €/kWh) y la más cara, de <strong>19:00–20:00</strong> (0,346 €/kWh). Es un día normal: en la media de los últimos 30 días.</p>
+<div id="dia-luz"></div>
 <section class="panel sema-wrap" aria-labelledby="h-sema">
 <div class="sema-head"><h2 id="h-sema">Semáforo de la luz hoy, hora a hora</h2><div class="legend"><span><i style="background:var(--good)"></i>Barata</span><span><i style="background:var(--mid)"></i>Media</span><span><i style="background:var(--bad)"></i>Cara</span></div></div>
 <ol class="sema" id="sema">
@@ -222,6 +223,7 @@
 <script src="ahora.js"></script>
 <script src="prevision.js"></script>
 <script src="mix.js"></script>
+<script src="dia.js"></script>
 <script>
 (function () {
   var $ = KV.$;
