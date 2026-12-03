@@ -1,5 +1,5 @@
 {
-  "revisado": "2026-11-26",
+  "revisado": "2026-12-01",
   "nota": "Ofertas del mercado libre para hogares (peaje 2.0TD). Precios sin impuestos. Potencia en €/kW·día. La revisión mensual de Kilovatio las comprueba; una oferta sin revisar en 45 días se marca como pendiente y a los 90 se retira sola.",
   "regulado": {
     "bono_social_anual": 9.011295,
@@ -29,7 +29,7 @@
       "condiciones": "Contratación online.",
       "fuente": "https://www.iberdrola.es/luz/tarifas/ofertas-luz",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-21"
+      "revisado": "2026-12-01"
     },
     {
       "id": "iberdrola-plan-online-3p",
@@ -50,7 +50,7 @@
       "condiciones": "Contratación online.",
       "fuente": "https://www.iberdrola.es/luz/tarifas/ofertas-luz",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-21"
+      "revisado": "2026-12-01"
     },
     {
       "id": "niba-zen",
@@ -67,9 +67,15 @@
       "excedentes": null,
       "permanencia": false,
       "condiciones": "Energía verde. Sin servicios adicionales obligatorios.",
-      "fuente": "https://selectra.es/energia/companias/niba/tarifas",
-      "fuente_tipo": "comparador",
-      "revisado": "2026-11-21"
+      "fuente": "https://niba.es/",
+      "fuente_tipo": "oficial",
+      "revisado": "2026-12-01",
+      "vigilar": {
+        "url": "https://niba.es/",
+        "textos": [
+          "0,147"
+        ]
+      }
     },
     {
       "id": "niba-tres",
@@ -88,9 +94,16 @@
       "excedentes": null,
       "permanencia": false,
       "condiciones": "Energía verde.",
-      "fuente": "https://selectra.es/energia/companias/niba/tarifas",
-      "fuente_tipo": "comparador",
-      "revisado": "2026-11-21"
+      "fuente": "https://niba.es/",
+      "fuente_tipo": "oficial",
+      "revisado": "2026-12-01",
+      "vigilar": {
+        "url": "https://niba.es/",
+        "textos": [
+          "0,217",
+          "0,167"
+        ]
+      }
     },
     {
       "id": "gana-24h",
@@ -104,12 +117,12 @@
         "p1": 0.099,
         "p2": 0.099
       },
-      "excedentes": null,
+      "excedentes": 0.06,
       "permanencia": false,
-      "condiciones": "Precio fijo durante 12 meses.",
-      "fuente": "https://tarifaluzhora.es/companias/gana-energia/tarifas",
-      "fuente_tipo": "comparador",
-      "revisado": "2026-11-21"
+      "condiciones": "Precio fijo durante 12 meses. Excedentes compensados a 0,06 €/kWh.",
+      "fuente": "https://ganaenergia.com/tarifas-luz/24-horas",
+      "fuente_tipo": "oficial",
+      "revisado": "2026-12-01"
     },
     {
       "id": "gana-tramos",
@@ -125,12 +138,12 @@
         "p1": 0.099,
         "p2": 0.099
       },
-      "excedentes": null,
+      "excedentes": 0.06,
       "permanencia": false,
-      "condiciones": "Precio fijo durante 12 meses.",
-      "fuente": "https://tarifaluzhora.es/companias/gana-energia/tarifas",
-      "fuente_tipo": "comparador",
-      "revisado": "2026-11-21"
+      "condiciones": "Precio fijo durante 12 meses. Excedentes compensados a 0,06 €/kWh.",
+      "fuente": "https://ganaenergia.com/tarifas-luz/tramos-horarios",
+      "fuente_tipo": "oficial",
+      "revisado": "2026-12-01"
     },
     {
       "id": "chc-estrella-duo",
@@ -141,36 +154,44 @@
         "unico": 0.139
       },
       "potencia": {
-        "p1": 0.078144433,
-        "p2": 0.059937759
+        "p1": 0.108533,
+        "p2": 0.083248
       },
-      "excedentes": null,
+      "excedentes": 0.04,
       "permanencia": false,
-      "condiciones": "Para potencias inferiores a 15 kW. Promoción de 9,99 €/mes de descuento durante los 5 primeros meses (no incluida en el cálculo).",
-      "fuente": "https://www.xatakahome.com/iluminacion-y-energia/tarifas-luz-baratas-para-empezar-noviembre-2026-ahorrando-asi-queda-pvpc-respecto-a-mercado-libre",
-      "fuente_tipo": "comparador",
-      "revisado": "2026-11-21"
+      "condiciones": "Para potencias de hasta 15 kW. Excedentes compensados a 0,04 €/kWh. Nuevos clientes online o por teléfono con factura electrónica: 50 € de descuento (10 € en cada una de las 5 primeras facturas, no incluido en el cálculo).",
+      "fuente": "https://www.chcenergia.es/luz/plan-estrella-duo",
+      "fuente_tipo": "oficial",
+      "revisado": "2026-12-01",
+      "vigilar": {
+        "url": "https://www.chcenergia.es/luz/plan-estrella-duo",
+        "textos": [
+          "0,139000",
+          "0,108533",
+          "0,083248"
+        ]
+      }
     },
     {
       "id": "nufri-3-precios",
       "comercializadora": "Energía Nufri",
-      "nombre": "Tarifa 3 Precios",
+      "nombre": "Con horarios",
       "tipo": "periodos",
       "energia": {
-        "p1": 0.187452,
-        "p2": 0.10868,
-        "p3": 0.074539
+        "p1": 0.270035,
+        "p2": 0.181338,
+        "p3": 0.138463
       },
       "potencia": {
-        "p1": 0.084122,
-        "p2": 0.084179
+        "p1": 0.088231,
+        "p2": 0.088289
       },
-      "excedentes": 0.03,
+      "excedentes": 0.04,
       "permanencia": false,
-      "condiciones": "Solo nuevos clientes. Excedentes compensados a 0,030 €/kWh.",
-      "fuente": "https://www.xatakahome.com/iluminacion-y-energia/tarifas-luz-baratas-para-empezar-noviembre-2026-ahorrando-asi-queda-pvpc-respecto-a-mercado-libre",
-      "fuente_tipo": "comparador",
-      "revisado": "2026-11-21"
+      "condiciones": "Para suministros con una relación de consumo de unos 800 kWh por cada kW de potencia contratada. Excedentes compensados a 0,04 €/kWh.",
+      "fuente": "https://www.energianufri.com/es/tarifas-luz",
+      "fuente_tipo": "oficial",
+      "revisado": "2026-12-03"
     },
     {
       "id": "octopus-relax",
@@ -178,7 +199,7 @@
       "nombre": "Relax",
       "tipo": "fija",
       "energia": {
-        "unico": 0.149
+        "unico": 0.159
       },
       "potencia": {
         "p1": 0.12,
@@ -189,11 +210,11 @@
       "condiciones": "Precio fijo durante 12 meses. Energía 100 % renovable.",
       "fuente": "https://octopusenergy.es/precios",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-26",
+      "revisado": "2026-12-01",
       "vigilar": {
         "url": "https://octopusenergy.es/precios",
         "textos": [
-          "\"price\":0.149"
+          "\"price\":0.159"
         ]
       }
     },
@@ -203,9 +224,9 @@
       "nombre": "Octopus 3",
       "tipo": "periodos",
       "energia": {
-        "p1": 0.166,
-        "p2": 0.15,
-        "p3": 0.139
+        "p1": 0.183,
+        "p2": 0.155,
+        "p3": 0.149
       },
       "potencia": {
         "p1": 0.12,
@@ -216,13 +237,13 @@
       "condiciones": "Precio fijo durante 12 meses. Energía 100 % renovable.",
       "fuente": "https://octopusenergy.es/precios",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-26",
+      "revisado": "2026-12-01",
       "vigilar": {
         "url": "https://octopusenergy.es/precios",
         "textos": [
-          "0,166",
-          "0,150",
-          "0,139"
+          "\"price\":0.183",
+          "\"price\":0.155",
+          "\"price\":0.149"
         ]
       }
     },
@@ -243,7 +264,7 @@
       "condiciones": "Solo contratación online. Precio del primer año con un 10 % de descuento; después, 0,144433 €/kWh.",
       "fuente": "https://www.endesa.com/es/luz-y-gas/luz",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-26",
+      "revisado": "2026-12-01",
       "vigilar": {
         "url": "https://www.endesa.com/es/luz-y-gas/luz/conecta-de-endesa",
         "textos": [
@@ -268,7 +289,7 @@
       "condiciones": "Precio del primer año con un 20 % de descuento (10 % el primer año y 10 % indefinido); después, unos 0,167 €/kWh.",
       "fuente": "https://www.endesa.com/es/luz-y-gas/luz",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-26",
+      "revisado": "2026-12-01",
       "vigilar": {
         "url": "https://www.endesa.com/es/luz-y-gas/luz/one/tarifa-one-luz",
         "textos": [
@@ -295,7 +316,7 @@
       "condiciones": "Precio del primer año con un 10 % de descuento; después, 0,2249 · 0,1489 · 0,1229 €/kWh.",
       "fuente": "https://www.endesa.com/es/luz-y-gas/luz",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-26",
+      "revisado": "2026-12-01",
       "vigilar": {
         "url": "https://www.endesa.com/es/luz-y-gas/luz/one/tarifa-one-luz-3periodos",
         "textos": [
@@ -322,7 +343,7 @@
       "condiciones": "Precio estable durante 12 meses, sin servicios adicionales.",
       "fuente": "https://www.naturgy.es/hogar/luz",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-26",
+      "revisado": "2026-12-01",
       "vigilar": {
         "url": "https://www.naturgy.es/hogar/luz",
         "textos": [
@@ -351,7 +372,7 @@
       "condiciones": "Precio estable durante 12 meses, sin servicios adicionales.",
       "fuente": "https://www.naturgy.es/hogar/luz",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-26",
+      "revisado": "2026-12-01",
       "vigilar": {
         "url": "https://www.naturgy.es/hogar/luz",
         "textos": [
@@ -367,10 +388,10 @@
       "nombre": "Fácil Plus",
       "tipo": "fija",
       "energia": {
-        "unico": 0.146559
+        "unico": 0.156636
       },
       "energia_alta": {
-        "unico": 0.166887
+        "unico": 0.176964
       },
       "potencia": {
         "p1": 0.112498,
@@ -378,14 +399,14 @@
       },
       "excedentes": null,
       "permanencia": false,
-      "condiciones": "Precio fijo 12 meses. Hasta 5 kW de potencia; con más de 5 kW la energía cuesta 0,166887 €/kWh (ya lo tenemos en cuenta).",
+      "condiciones": "Precio fijo 12 meses. Hasta 5 kW de potencia; con más de 5 kW la energía cuesta 0,176964 €/kWh (ya lo tenemos en cuenta). 40 € de regalo al contratar online hasta el 11/01/2027 (no incluido en el cálculo).",
       "fuente": "https://eniplenitude.es/hogar/tarifas-luz/facil/",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-26",
+      "revisado": "2026-12-01",
       "vigilar": {
         "url": "https://eniplenitude.es/hogar/tarifas-luz/facil/",
         "textos": [
-          "0,146559",
+          "0,156636",
           "0,112498"
         ]
       }
@@ -396,14 +417,14 @@
       "nombre": "Fácil Plus 3 Periodos",
       "tipo": "periodos",
       "energia": {
-        "p1": 0.280596,
-        "p2": 0.214031,
-        "p3": 0.108853
+        "p1": 0.291209,
+        "p2": 0.223568,
+        "p3": 0.118912
       },
       "energia_alta": {
-        "p1": 0.287701,
-        "p2": 0.219106,
-        "p3": 0.126108
+        "p1": 0.298314,
+        "p2": 0.228643,
+        "p3": 0.136167
       },
       "potencia": {
         "p1": 0.099984,
@@ -414,13 +435,13 @@
       "condiciones": "Precio fijo 12 meses. Precios hasta 5 kW de potencia; con más de 5 kW son algo más altos (ya lo tenemos en cuenta).",
       "fuente": "https://eniplenitude.es/hogar/tarifas-luz/plus-3-periodos/",
       "fuente_tipo": "oficial",
-      "revisado": "2026-11-26",
+      "revisado": "2026-12-01",
       "vigilar": {
         "url": "https://eniplenitude.es/hogar/tarifas-luz/plus-3-periodos/",
         "textos": [
-          "0,280596",
-          "0,214031",
-          "0,108853"
+          "0,291209",
+          "0,223568",
+          "0,118912"
         ]
       }
     }
