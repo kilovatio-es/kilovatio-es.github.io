@@ -1,5 +1,5 @@
 {
-  "revisado": "2026-11-20",
+  "revisado": "2026-12-01",
   "nota": "Valores regulados y de referencia que no publica ninguna fuente automática. Los revisa cada mes la tarea programada de Kilovatio.",
   "impuestos": [
     {
@@ -30,17 +30,17 @@
   ],
   "fuentes_impuestos": [
     "https://sede.agenciatributaria.gob.es/Sede/impuestos-especiales-medioambientales/impuesto-especial-sobre-electricidad/medidas-tributarias-combatir-crisis-energetica-electricidad.html",
-    "https://selectra.es/energia/noticias/iva-luz-2026-noviembre-rebaja-ipc"
+    "https://www.comparaleon.com/luz/tarifas/hogares/iva-luz-2026/"
   ],
   "recarga": {
-    "fecha": "2026-03",
-    "fuente": "https://electroverse.com/es-ES/community/ev-blogs-and-guides/cuanto-cuesta-cargar-un-coche-electrico-en-espana",
+    "fecha": "2026-06",
+    "fuente": "https://blog.mobilitycentro.com/cuanto-cuesta-cargar-un-coche-electrico-en-una-gasolinera/",
     "lenta": [
-      0.25,
-      0.35
+      0.3,
+      0.4
     ],
     "rapida": [
-      0.35,
+      0.4,
       0.55
     ],
     "ultra": [
@@ -62,12 +62,13 @@
       "norma": "Real Decreto 897/2017"
     },
     "limites_kwh": {
-      "1-2": 1587,
       "3": 2222,
       "4": 2698,
+      "1-2": 1587,
       "5+": 4761
     },
     "fuente": "https://www.cnmc.es/facil-para-ti/que-hace-la-cnmc-para-consumidores/bono-social-electrico",
-    "revisado": "2026-11-29"
+    "revisado": "2026-12-01",
+    "nota": "Descuentos del RDL 7/2026 vigentes hasta el 31/12/2026; a 1 de diciembre no hay prórroga publicada en el BOE (si no la hay, desde enero vuelven al 35 % y 50 %). IPREM 2026: 600 €/mes (8.400 €/año en 14 pagas)."
   }
 }
