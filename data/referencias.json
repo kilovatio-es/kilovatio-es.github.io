@@ -1,5 +1,5 @@
 {
-  "revisado": "2026-12-01",
+  "revisado": "2026-12-03",
   "nota": "Valores regulados y de referencia que no publica ninguna fuente automática. Los revisa cada mes la tarea programada de Kilovatio.",
   "impuestos": [
     {
@@ -68,7 +68,7 @@
       "5+": 4761
     },
     "fuente": "https://www.cnmc.es/facil-para-ti/que-hace-la-cnmc-para-consumidores/bono-social-electrico",
-    "revisado": "2026-12-01",
-    "nota": "Descuentos del RDL 7/2026 vigentes hasta el 31/12/2026; a 1 de diciembre no hay prórroga publicada en el BOE (si no la hay, desde enero vuelven al 35 % y 50 %). IPREM 2026: 600 €/mes (8.400 €/año en 14 pagas)."
+    "revisado": "2026-12-03",
+    "nota": "Descuentos del RDL 7/2026 vigentes hasta el 31/12/2026; a 3 de diciembre no hay prórroga publicada en el BOE (si no la hay, desde enero vuelven al 35 % y 50 %). IPREM 2026: 600 €/mes (8.400 €/año en 14 pagas)."
   }
 }
