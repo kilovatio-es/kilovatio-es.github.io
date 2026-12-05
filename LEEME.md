@@ -39,3 +39,15 @@ GitHub Pages es gratuito y no tiene ese límite.
 | Precios por defecto de las calculadoras | Automática (usan las medias reales) |
 | Gasolina y gasóleo | Automática, cada día |
 | Término de potencia, impuestos, TUR del gas, deducciones | Manual: cambian por resolución oficial (BOE), normalmente cada trimestre o cada año |
+
+## Avisos de datos atrasados
+
+En cada ejecución, el robot comprueba si algún dato se ha quedado sin actualizar: carburantes (más de 36 h),
+precio de la luz y mercado diario de hoy, puntos de recarga (más de 48 h), mezcla de generación (más de 24 h)
+y previsión (más de 36 h). Si pasa, abre una incidencia en GitHub («Kilovatio · revisar: datos atrasados…»),
+una sola por cada corte, y la cierra sola con un comentario cuando el dato vuelve a estar al día.
+
+Si los precios de los carburantes tienen más de 36 horas, las páginas de gasolineras y el mapa muestran
+un aviso a los visitantes («el Ministerio no ha publicado precios nuevos desde…»). Los precios de carburantes
+se descargan del servicio REST del Ministerio (`energia.serviciosmin.gob.es`); si falla, se prueba la dirección
+antigua (`sedeaplicaciones.minetur.gob.es`).

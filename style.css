@@ -396,6 +396,7 @@ h2.step span{flex:none;width:2rem;height:2rem;border-radius:999px;background:var
 .drop svg{width:32px;height:32px;color:var(--sun)}
 .drop span{font-size:.85rem;color:var(--muted)}
 .status.ok{color:var(--good)}
+.aviso-datos{margin:.9rem 0}
 .howto-l{margin:0;padding-left:1.2rem;display:grid;gap:.3rem;font-size:.92rem}
 .otra{display:grid;gap:1rem;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
 .otra .seg{justify-self:start;background:var(--surface)}

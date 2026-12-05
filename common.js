@@ -146,7 +146,37 @@ window.KV = (function () {
     });
   }
 
+  /* ---------- Precios de carburantes atrasados ----------
+     Antigüedad, en horas, de unos precios del Ministerio con fecha «05/12/2026 19:45:27» o «2026-12-05T19:45» (hora de España).
+     Se compara con la hora actual de España, así no depende de la zona horaria de quien visita la web. */
+  var FUEL_STALE_H = 36;   // el mismo límite que usa el robot (scripts/gas_pages.py)
+  function fuelParts(src) {
+    var s = String(src || ""), m = s.match(/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})/);
+    if (m) return [+m[3], +m[2], +m[1], +m[4], +m[5]];
+    m = s.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    return m ? [+m[1], +m[2], +m[3], +m[4], +m[5]] : null;
+  }
+  function fuelAge(src) {
+    var p = fuelParts(src); if (!p) return null;
+    var n = {}; new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).forEach(function (x) { n[x.type] = +x.value; });
+    return (Date.UTC(n.year, n.month - 1, n.day, n.hour, n.minute) - Date.UTC(p[0], p[1] - 1, p[2], p[3], p[4])) / 36e5;
+  }
+  function fuelStale(src) { var a = fuelAge(src); return a !== null && a > FUEL_STALE_H; }
+  function fuelWhen(src) {
+    var p = fuelParts(src); if (!p) return "";
+    return p[2] + " de " + MESES[p[1] - 1] + " de " + p[0] + " a las " + ("0" + p[3]).slice(-2) + ":" + ("0" + p[4]).slice(-2);
+  }
+  function fuelStaleBox(src) {
+    var el = document.createElement("p");
+    el.className = "callout sun aviso-datos"; el.setAttribute("role", "status");
+    el.innerHTML = "<b>Aviso:</b> el Ministerio no ha publicado precios nuevos desde el " + esc(fuelWhen(src)) +
+      ". Te mostramos los últimos precios oficiales disponibles; pueden haber cambiado desde entonces. En cuanto el Ministerio vuelva a publicarlos, se actualizarán solos.";
+    return el;
+  }
+
   var api = { $: $, val: val, esc: esc, kv: kv, bars: bars, columns: columns, onInput: onInput, taxInfo: taxInfo, pctTxt: pctTxt,
+    fuelAge: fuelAge, fuelStale: fuelStale, fuelWhen: fuelWhen, fuelStaleBox: fuelStaleBox, FUEL_STALE_H: FUEL_STALE_H,
     data: data, stats: stats, applyLive: applyLive, dayKey: dayKey, nowHour: nowHour, fmtDate: fmtDate, monthName: monthName, period: period,
     eur0: eur0.format, eur2: eur2.format, n0: n0.format, n1: n1.format, n3: n3.format,
     TAX: 1.0511269632 * 1.21, IVA: 0.21, IEE: 0.0511269632 };

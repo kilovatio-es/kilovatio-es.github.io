@@ -1,6 +1,12 @@
 /* Kilovatio — páginas de gasolineras: pestañas por carburante, «ver todas» y «las más baratas cerca de mí». */
 (function () {
   var main = document.querySelector("main.gas"); if (!main) return;
+  // Aviso de precios atrasados: la página lo trae ya hecho si se generó con datos viejos; si no, se añade aquí
+  // cuando los precios superan el límite (por ejemplo, si el robot dejó de actualizar la página).
+  if (window.KV && KV.fuelStale && main.dataset.fecha && !main.querySelector(".aviso-datos") && KV.fuelStale(main.dataset.fecha)) {
+    var intro = main.querySelector(".intro");
+    if (intro) intro.appendChild(KV.fuelStaleBox(main.dataset.fecha));
+  }
   var NAMES = { g95: "Gasolina 95", dA: "Diésel", g98: "Gasolina 98", glp: "GLP" };
   var DATA = null;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }

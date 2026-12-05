@@ -372,6 +372,11 @@
     if (ev) EI = index(ev);
     var msg = [];
     if (gas) msg.push(KV.n0(gas.rows.length) + " gasolineras (precios del " + esc(String(gas.source || "").slice(0, 10)) + ")");
+    // Precios de carburantes atrasados: aviso fijo encima del mapa (el mensaje de carga se oculta a los pocos segundos)
+    if (gas && KV.fuelStale && KV.fuelStale(gas.source) && !document.querySelector(".aviso-datos")) {
+      var box = document.querySelector(".mapgrid");
+      if (box) box.parentNode.insertBefore(KV.fuelStaleBox(gas.source), box);
+    }
     if (ev) msg.push(KV.n0(ev.rows.length) + " ubicaciones de recarga");
     $("mst").textContent = msg.length ? msg.join(" · ") : "No se han podido cargar los datos. Vuelve a intentarlo en unos minutos.";
     if (!msg.length) $("mst").classList.add("err");
