@@ -526,7 +526,8 @@ def gas_daily(now):
     with open(os.path.join(ROOT, "data", "gasolineras.json"), encoding="utf-8") as f:
         src = json.load(f).get("source")
     # Si las páginas se hicieron con precios atrasados (con aviso) y ya hay precios nuevos, se rehacen en el momento
-    recovered = st.get("gasolineras_atrasadas") and src != st.get("gasolineras_fuente")
+    # (sin «gasolineras_fuente» guardada no se sabe con qué precios se hicieron: se rehacen una vez)
+    recovered = (st.get("gasolineras_atrasadas") or "gasolineras_fuente" not in st) and src != st.get("gasolineras_fuente")
     if not recovered and (st.get("gasolineras") == today or (now.hour < 7 and os.path.exists(os.path.join(ROOT, "gasolineras.html")))):
         return
     if gas_pages.write_all(ROOT, now):
