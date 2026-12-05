@@ -153,23 +153,32 @@ def pvpc(day):
     return None
 
 
+# Servicio REST oficial del Ministerio con los precios de todas las gasolineras. En diciembre de 2026 pasó a
+# energia.serviciosmin.gob.es (la dirección antigua de sedeaplicaciones.minetur.gob.es devuelve error 503).
+# Se prueban en orden: si una falla, la siguiente.
+FUEL_URLS = [
+    "https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+    "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/",
+]
+
+
 def fuel_raw():
     """Todas las gasolineras de España con sus precios (Ministerio para la Transición Ecológica)."""
-    url = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"
-    j, last_err = None, None
+    errors = []
     for intento in range(3):
-        for ctx in (legacy_ssl(), None):
-            try:
-                j = get_json(url, timeout=180, context=ctx)
-                break
-            except Exception as e:  # noqa: BLE001
-                last_err = e
-        if j:
-            break
+        for url in FUEL_URLS:
+            for ctx in (None, legacy_ssl()):
+                try:
+                    j = get_json(url, timeout=180, context=ctx)
+                except Exception as e:  # noqa: BLE001
+                    errors.append(f"{url.split('/')[2]}: {e}")
+                    continue
+                if j and j.get("ListaEESSPrecio"):
+                    print(f"Carburantes: datos de {url.split('/')[2]} ({j.get('Fecha')})")
+                    return j
+                errors.append(f"{url.split('/')[2]}: respuesta sin gasolineras")
         time.sleep(10)
-    if not j:
-        raise RuntimeError(last_err)
-    return j
+    raise RuntimeError("; ".join(errors[-4:]))
 
 
 def num(s):
@@ -339,31 +348,63 @@ def load_alerts():
         return {"items": [], "boe_revisado": None}
 
 
-def open_issue(title, body):
-    """Abre una incidencia en GitHub: avisa por correo al dueño del repositorio y queda pendiente de revisar."""
+def gh_api(path, payload, method="POST"):
+    """Llamada a la API de GitHub con el token del robot. Devuelve la respuesta (dict) o None si no hay token o falla."""
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if not token or not repo:
-        print(f"Aviso (sin GitHub): {title}")
-        return
-    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues", method="POST",
-                                 data=json.dumps({"title": title, "body": body}).encode(),
+        return None
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/{path}", method=method,
+                                 data=json.dumps(payload).encode(),
                                  headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
                                           "User-Agent": UA["User-Agent"]})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8") or "null")
+
+
+def open_issue(title, body):
+    """Abre una incidencia en GitHub: avisa por correo al dueño del repositorio y queda pendiente de revisar.
+    Devuelve el número de la incidencia (o None)."""
+    if not os.environ.get("GITHUB_TOKEN") or not os.environ.get("GITHUB_REPOSITORY"):
+        print(f"Aviso (sin GitHub): {title}")
+        return None
     try:
-        urllib.request.urlopen(req, timeout=30).read()
+        r = gh_api("issues", {"title": title, "body": body})
         print(f"Aviso abierto en GitHub: {title}")
+        return (r or {}).get("number")
     except Exception as e:  # noqa: BLE001
         print(f"Aviso: no se pudo abrir la incidencia ({e}): {title}")
+        return None
+
+
+def close_issue(number, comment):
+    """Comenta y cierra una incidencia que se ha resuelto sola."""
+    if not number:
+        return False
+    try:
+        gh_api(f"issues/{number}/comments", {"body": comment})
+        gh_api(f"issues/{number}", {"state": "closed", "state_reason": "completed"}, method="PATCH")
+        print(f"Aviso #{number} cerrado: resuelto solo")
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"Aviso #{number}: no se pudo cerrar ({e})")
+        return False
 
 
 def alert(key, title, body, url=None):
     A = load_alerts()
     if any(x["id"] == key for x in A["items"]):
         return
-    A["items"].append({"id": key, "titulo": title, "url": url, "fecha": datetime.now(TZ).strftime("%Y-%m-%d"), "estado": "pendiente"})
+    item = {"id": key, "titulo": title, "url": url, "fecha": datetime.now(TZ).strftime("%Y-%m-%d"), "estado": "pendiente"}
+    A["items"].append(item)
     write_json(ALERTS, A)
-    open_issue("Kilovatio · revisar: " + title[:120], body + (f"\n\nEnlace: {url}" if url else "")
-               + "\n\nLa tarea de revisión de Kilovatio lo comprobará y actualizará la web si hace falta.")
+    n = open_issue("Kilovatio · revisar: " + title[:120], body + (f"\n\nEnlace: {url}" if url else "")
+                   + "\n\nLa tarea de revisión de Kilovatio lo comprobará y actualizará la web si hace falta.")
+    if n:
+        A = load_alerts()
+        for x in A["items"]:
+            if x["id"] == key:
+                x["issue"] = n
+        write_json(ALERTS, A)
 
 
 BOE_RE = re.compile(r"impuesto especial sobre la electricidad|impuesto sobre el valor a[ñn]adido.{0,120}(electricidad|energ[ií]a el[ée]ctrica)"
@@ -481,11 +522,17 @@ def gas_daily(now):
         with open(mark, encoding="utf-8") as f:
             st = json.load(f)
     today = now.strftime("%Y-%m-%d")
-    if st.get("gasolineras") == today or (now.hour < 7 and os.path.exists(os.path.join(ROOT, "gasolineras.html"))):
-        return
     import gas_pages
+    with open(os.path.join(ROOT, "data", "gasolineras.json"), encoding="utf-8") as f:
+        src = json.load(f).get("source")
+    # Si las páginas se hicieron con precios atrasados (con aviso) y ya hay precios nuevos, se rehacen en el momento
+    recovered = st.get("gasolineras_atrasadas") and src != st.get("gasolineras_fuente")
+    if not recovered and (st.get("gasolineras") == today or (now.hour < 7 and os.path.exists(os.path.join(ROOT, "gasolineras.html")))):
+        return
     if gas_pages.write_all(ROOT, now):
         st["gasolineras"] = today
+        st["gasolineras_fuente"] = src
+        st["gasolineras_atrasadas"] = gas_pages.freshness(src, now)[0]
         write_json(mark, st)
 
 
@@ -502,6 +549,95 @@ def mix_snapshot(now):
     if vals:
         write_json(os.path.join(ROOT, "data", "mix.json"), {"actualizado": now.isoformat(timespec="minutes"), "ultimos": vals[-288:]})
         print(f"Mix: {len(vals)} registros, último {vals[-1]['ts']}")
+
+
+# ---------- Vigilancia de datos atrasados ----------
+# Si un dato lleva demasiado sin actualizarse, abre un aviso en GitHub (uno por cada corte) y lo cierra solo cuando se recupera.
+def _read(name):
+    try:
+        with open(os.path.join(ROOT, "data", name), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _iso_age(txt, now):
+    """Horas desde una fecha ISO con zona («2026-12-05T19:21+01:00»); None si no se entiende."""
+    try:
+        return (now - datetime.fromisoformat(txt)).total_seconds() / 3600
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def freshness_report(now):
+    """Lista de (clave, nombre, atrasado, último dato en texto, explicación) de cada dato que publica la web."""
+    today = now.strftime("%Y-%m-%d")
+    out = []
+
+    # Carburantes: fecha de los precios del Ministerio («05/12/2026 19:45:27», hora de España)
+    src = _read("gasolineras.json").get("source")
+    try:
+        age = (now.replace(tzinfo=None) - datetime.strptime(src, "%d/%m/%Y %H:%M:%S")).total_seconds() / 3600
+    except Exception:  # noqa: BLE001
+        age = None
+    out.append(("carburantes", "precios de los carburantes y páginas de gasolineras", age is None or age > 36, src or "desconocido",
+                "El Ministerio (servicio REST de precios de carburantes) no da precios nuevos desde hace más de 36 horas. "
+                "Las páginas de gasolineras y el mapa ya muestran un aviso a los visitantes."))
+
+    # Luz: precios PVPC de hoy completos (Red Eléctrica los publica la tarde anterior)
+    days = _read("energia.json").get("days", {})
+    full = sorted(k for k, v in days.items() if v and None not in v)
+    last = full[-1] if full else None
+    out.append(("luz", "precio de la luz (PVPC) de hoy", last is None or last < today, last or "ninguno",
+                "Faltan los precios PVPC de hoy en data/energia.json. Red Eléctrica (REData/ESIOS) no los ha devuelto."))
+
+    # Mercado diario (OMIE vía Red Eléctrica)
+    spot = sorted(_read("energia.json").get("spot", {}))
+    last = spot[-1] if spot else None
+    out.append(("mercado", "precio del mercado diario de hoy", last is None or last < today, last or "ninguno",
+                "Falta el precio del mercado diario de hoy en data/energia.json."))
+
+    # Puntos de recarga (DGT): se descargan una vez al día
+    up = _read("recarga.json").get("updated")
+    age = _iso_age(up, now)
+    out.append(("recarga", "puntos de recarga (DGT)", age is None or age > 48, up or "desconocido",
+                "El Punto de Acceso Nacional de la DGT no ha dado datos nuevos de puntos de recarga en más de 48 horas."))
+
+    # Mezcla de generación (Red Eléctrica): se guarda en cada ejecución
+    up = _read("mix.json").get("actualizado")
+    age = _iso_age(up, now)
+    out.append(("mix", "mezcla de generación (Red Eléctrica)", age is None or age > 24, up or "desconocido",
+                "data/mix.json lleva más de 24 horas sin actualizarse (respaldo de la mezcla de generación)."))
+
+    # Previsión de los próximos días
+    up = _read("prevision.json").get("generado")
+    age = _iso_age(up, now)
+    out.append(("prevision", "previsión del precio de los próximos días", age is None or age > 36, up or "desconocido",
+                "data/prevision.json lleva más de 36 horas sin generarse (revisa la previsión en el registro del robot)."))
+    return out
+
+
+def watch_freshness(now):
+    report = freshness_report(now)
+    for key, name, stale, last, why in report:
+        A = load_alerts()
+        prefix = f"atrasado-{key}-"
+        open_items = [x for x in A["items"] if x["id"].startswith(prefix) and x.get("estado") == "pendiente"]
+        if stale:
+            print(f"Datos atrasados: {name} (último: {last})")
+            alert(prefix + re.sub(r"[^0-9A-Za-z]+", "", last)[:14], f"datos atrasados: {name} (último: {last})",
+                  f"{why}\n\nÚltimo dato disponible: {last}.\n\nEl robot volverá a intentarlo en cada ejecución y cerrará este aviso solo "
+                  "en cuanto los datos vuelvan a estar al día. Si no se recupera, revisa el registro del workflow «Actualizar precios de la energía».")
+        elif open_items:
+            for x in open_items:
+                ok = close_issue(x.get("issue"), f"Los datos ya están al día otra vez (último dato: {last}). Aviso cerrado automáticamente por el robot.")
+                if ok or not x.get("issue"):
+                    x["estado"] = "resuelto"
+                    x["resuelto"] = now.strftime("%Y-%m-%d")
+            print(f"Datos al día otra vez: {name}")
+            write_json(ALERTS, A)
+    print("Frescura: " + ", ".join(f"{k} {'ATRASADO' if s else 'ok'}" for k, _, s, _, _ in report))
+    return report
 
 
 def load_refs():
@@ -590,6 +726,10 @@ def main():
         luz_pages.write_all(data, ROOT, now.strftime("%Y-%m-%d"))
     except Exception as e:  # noqa: BLE001
         print(f"Páginas de la luz: fallo: {e}")
+    try:
+        watch_freshness(now)   # al final: comprueba lo que ha quedado guardado en esta ejecución
+    except Exception as e:  # noqa: BLE001
+        print(f"Frescura: fallo: {e}")
 
 
 if __name__ == "__main__":

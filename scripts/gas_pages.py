@@ -7,6 +7,7 @@ import os
 import re
 import unicodedata
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import kvsite
 
@@ -18,6 +19,7 @@ FUELS = [("g95", "Gasolina 95", "gasolina 95"), ("dA", "Diésel", "diésel"), ("
 ISLAS = {"Palmas (Las)", "Santa Cruz De Tenerife", "Ceuta", "Melilla"}   # impuestos distintos: fuera del ranking peninsular
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 e = html.escape
+TZ = ZoneInfo("Europe/Madrid")
 
 
 # ---------- Nombres y enlaces ----------
@@ -205,13 +207,40 @@ def fecha_txt(src):
         return src or "hoy", "hoy"
 
 
+STALE_HOURS = 36      # a partir de aquí los precios se consideran atrasados y se avisa en la página (gas.js usa el mismo límite)
+
+
+def src_datetime(src):
+    """Fecha de los precios del Ministerio («05/12/2026 19:45:27», hora de España) → datetime sin zona, o None."""
+    try:
+        return datetime.strptime(src or "", "%d/%m/%Y %H:%M:%S")
+    except ValueError:
+        return None
+
+
+def freshness(src, now=None):
+    """(atrasados, atributo data-fecha) según la antigüedad de los precios."""
+    dt = src_datetime(src)
+    if not dt:
+        return False, ""
+    now = (now or datetime.now(TZ)).astimezone(TZ).replace(tzinfo=None)
+    stale = (now - dt).total_seconds() > STALE_HOURS * 3600
+    return stale, f' data-fecha="{dt:%Y-%m-%dT%H:%M}"'
+
+
+def stale_box(fecha):
+    return (f'<p class="callout sun aviso-datos" role="status"><b>Aviso:</b> el Ministerio no ha publicado precios nuevos desde el {e(fecha)}. '
+            "Te mostramos los últimos precios oficiales disponibles; pueden haber cambiado desde entonces. "
+            "En cuanto el Ministerio vuelva a publicarlos, esta página se actualizará sola.</p>")
+
+
 # ---------- Páginas ----------
-def place_body(name, stations, nat, crumbs, fecha, dia, extra, scope_attr, rank_txt=""):
+def place_body(name, stations, nat, crumbs, fecha, dia, extra, scope_attr, rank_txt="", stale=False):
     g, dz = ranked(stations, "g95"), ranked(stations, "dA")
     ag, ad = avg(stations, "g95"), avg(stations, "dA")
     lead = []
     if g:
-        lead.append(f"La gasolina 95 más barata de {e(name)} está hoy a <b>{eur(g[0]['g95'])} €/l</b> en {e(g[0]['rot'])}"
+        lead.append(f"La gasolina 95 más barata de {e(name)} {'estaba el ' + e(dia) if stale else 'está hoy'} a <b>{eur(g[0]['g95'])} €/l</b> en {e(g[0]['rot'])}"
                     f" ({e(nice_place(g[0]['muni']))})" + (f", {cents(ag - g[0]['g95'])} por debajo de la media ({eur(ag)} €/l)" if ag - g[0]["g95"] >= 5 else "") + ".")
     if dz:
         lead.append(f"El diésel más barato, a <b>{eur(dz[0]['dA'])} €/l</b> en {e(dz[0]['rot'])} ({e(nice_place(dz[0]['muni']))}).")
@@ -229,10 +258,10 @@ def place_body(name, stations, nat, crumbs, fecha, dia, extra, scope_attr, rank_
     return f"""<main class="wrap gas" {scope_attr}>
   <div class="intro">
     <p class="crumbs">{crumbs}</p>
-    <p class="eyebrow">Precio de la gasolina hoy · {e(dia)}</p>
-    <h1>Gasolineras más baratas en {e(name)} hoy</h1>
+    <p class="eyebrow">{"Últimos precios oficiales" if stale else "Precio de la gasolina hoy"} · {e(dia)}</p>
+    <h1>Gasolineras más baratas en {e(name)}{"" if stale else " hoy"}</h1>
     <p>{" ".join(lead)}</p>
-    <p class="note">Precios oficiales del Ministerio para la Transición Ecológica, actualizados el {e(fecha)}.</p>
+    <p class="note">Precios oficiales del Ministerio para la Transición Ecológica, actualizados el {e(fecha)}.</p>{chr(10) + "    " + stale_box(fecha) if stale else ""}
   </div>
   <div class="kpis gk">{"".join(k)}</div>
   {near_block()}
@@ -258,6 +287,9 @@ def write_all(root, now=None):
         print(f"Páginas de gasolineras: solo {len(st)} gasolineras; no se regeneran")
         return []
     fecha, dia = fecha_txt(d.get("source"))
+    stale, fattr = freshness(d.get("source"), now)
+    if stale:
+        print(f"Páginas de gasolineras: precios atrasados (del {fecha}); se avisa en las páginas")
     pen = [s for s in st if s["prov"] not in ISLAS]
     nat = {k: avg(pen, k) for k, _, _ in FUELS}
     provs = {}
@@ -295,7 +327,7 @@ def write_all(root, now=None):
         desc = (f"Gasolina 95 desde {eur(g[0]['g95'])} €/l en {name} hoy. Ranking de las {len(sts)} gasolineras por precio, "
                 "de la más barata a la más cara, con datos oficiales actualizados cada día." if g else f"Precios de las gasolineras de {name} hoy.")
         fname = prov_page(p)
-        body = place_body(name, sts, nat, crumbs, fecha, dia, extra, f'data-prov="{e(p)}"', rk)
+        body = place_body(name, sts, nat, crumbs, fecha, dia, extra, f'data-prov="{e(p)}"{fattr}', rk, stale)
         written += page(os.path.join(root, fname), fname, title, desc, body, breadcrumb([("Gasolineras", "gasolineras.html"), (name, fname)]))
         pages.append(fname)
 
@@ -317,7 +349,7 @@ def write_all(root, now=None):
             title = f"Gasolineras más baratas en {label} hoy · Kilovatio"
             desc = (f"Gasolina 95 desde {eur(gm[0]['g95'])} €/l en {mname} hoy. Las {len(ms)} gasolineras ordenadas por precio "
                     "con datos oficiales del día." if gm else f"Precios de las gasolineras de {mname} hoy.")
-            body = place_body(label, ms, nat, crumbs, fecha, dia, extra, f'data-prov="{e(p)}" data-muni="{e(m)}"')
+            body = place_body(label, ms, nat, crumbs, fecha, dia, extra, f'data-prov="{e(p)}" data-muni="{e(m)}"{fattr}', stale=stale)
             written += page(os.path.join(root, f), f, title, desc, body,
                             breadcrumb([("Gasolineras", "gasolineras.html"), (name, prov_page(p)), (mname, f)]))
             pages.append(f)
@@ -333,13 +365,13 @@ def write_all(root, now=None):
          kpi("mid", "Diésel · media", f"{eur(nat['dA'])} €", "por litro en la península y Baleares"),
          kpi("good", "Provincia más barata", e(nice_place(prov_avg[0][0])), f"gasolina 95 a {eur(prov_avg[0][1])} € de media"),
          kpi("bad", "Provincia más cara", e(nice_place(prov_avg[-1][0])), f"gasolina 95 a {eur(prov_avg[-1][1])} € de media")]
-    body = f"""<main class="wrap gas">
+    body = f"""<main class="wrap gas"{fattr}>
   <div class="intro">
     <p class="crumbs"><a href="index.html">Inicio</a> › Gasolineras</p>
-    <p class="eyebrow">Precio de la gasolina hoy · {e(dia)}</p>
-    <h1>Gasolineras más baratas de España hoy</h1>
-    <p>Los precios de las {len(st):,} gasolineras de España, ordenados de más baratos a más caros, por provincia y por localidad. La gasolina 95 más barata de la península está hoy a <b>{eur(g[0]['g95'])} €/l</b> en {e(g[0]['rot'])} ({e(where(g[0]))}) y el diésel, a <b>{eur(dz[0]['dA'])} €/l</b> en {e(dz[0]['rot'])} ({e(where(dz[0]))}).</p>
-    <p class="note">Precios oficiales del Ministerio para la Transición Ecológica, actualizados el {e(fecha)}.</p>
+    <p class="eyebrow">{"Últimos precios oficiales" if stale else "Precio de la gasolina hoy"} · {e(dia)}</p>
+    <h1>Gasolineras más baratas de España{"" if stale else " hoy"}</h1>
+    <p>Los precios de las {len(st):,} gasolineras de España, ordenados de más baratos a más caros, por provincia y por localidad. La gasolina 95 más barata de la península {"estaba el " + e(dia) if stale else "está hoy"} a <b>{eur(g[0]['g95'])} €/l</b> en {e(g[0]['rot'])} ({e(where(g[0]))}) y el diésel, a <b>{eur(dz[0]['dA'])} €/l</b> en {e(dz[0]['rot'])} ({e(where(dz[0]))}).</p>
+    <p class="note">Precios oficiales del Ministerio para la Transición Ecológica, actualizados el {e(fecha)}.</p>{chr(10) + "    " + stale_box(fecha) if stale else ""}
   </div>
   <div class="kpis gk">{"".join(k)}</div>
   {near_block()}
